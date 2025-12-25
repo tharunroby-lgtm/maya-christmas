@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Merry Christmas</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(180deg, #0b1d3a, #8b0000);
+      color: #fff;
+      text-align: center;
+    }
+    header {
+      padding: 40px 20px;
+    }
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-weight: normal;
+      opacity: 0.95;
+    }
+    .card {
+      background: rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 700px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    button {
+      background: #ff4d6d;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 10px;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #ff6f91;
+    }
+    .hidden {
+      display: none;
+    }
+    footer {
+      padding: 20px;
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: white;
+      user-select: none;
+      pointer-events: none;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🎄 Merry Christmas, Maya ❤️</h1>
+  <h2>Maya, you are the most beautiful gift in my life</h2>
+</header>
+
+<div class="card">
+  <h2>💌 A Message From My Heart</h2>
+  <p>
+    This Christmas, I just want you to know how deeply I love you.
+    You bring warmth to my coldest days, smiles to my hardest moments,
+    and meaning to my life. Being with you feels like home.
+  </p>
+  <p>
+    I’m grateful for you today, tomorrow, and always. ❤️
+  </p>
+</div>
+
+<div class="card">
+  <h2>🎁 Fun Activity #1: Open Your Surprise</h2>
+  <button onclick="showSurprise()">Open Gift 🎁</button>
+  <p id="surprise" class="hidden">
+    Surprise! 🎉 You are the reason my world feels magical.
+    I love you more than words can say 💖
+  </p>
+</div>
+
+<div class="card">
+  <h2>🎄 Fun Activity #2: Love Quiz</h2>
+  <p>Who loves you the most in the world?</p>
+  <button onclick="quiz('wrong')">Santa 🎅</button><br/><br/>
+  <button onclick="quiz('wrong')">The Christmas Tree 🎄</button><br/><br/>
+  <button onclick="quiz('right')">Me ❤️</button>
+  <p id="quizResult"></p>
+</div>
+
+<div class="card">
+  <h2>❄️ Fun Activity #3: Make It Snow</h2>
+  <button onclick="makeSnow()">Let it Snow ❄️</button>
+</div>
+
+<footer>
+  Made with endless love 💕 just for you
+</footer>
+
+<script>
+  function showSurprise() {
+    document.getElementById('surprise').classList.remove('hidden');
+  }
+
+  function quiz(answer) {
+    const result = document.getElementById('quizResult');
+    if (answer === 'right') {
+      result.innerHTML = "Correct! 😍 I love you endlessly ❤️";
+    } else {
+      result.innerHTML = "Nice try 😄 but the correct answer is ME ❤️";
+    }
+  }
+
+  function makeSnow() {
+    for (let i = 0; i < 30; i++) {
+      const snow = document.createElement('div');
+      snow.className = 'snowflake';
+      snow.innerHTML = '❄️';
+      snow.style.left = Math.random() * window.innerWidth + 'px';
+      snow.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      snow.style.fontSize = (Math.random() * 10 + 10) + 'px';
+      document.body.appendChild(snow);
+      setTimeout(() => snow.remove(), 6000);
+    }
+  }
+</script>
+
+</body>
+</html>
